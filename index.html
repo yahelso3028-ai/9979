@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>הבת מצווה של טוהר!</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --primary-pink: #ff7597;
+            --secondary-pink: #fca3b7;
+            --dark-text: #3d3a3a;
+            --border-color: #fce4e9;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            background-color: #ffffff;
+            color: var(--dark-text);
+            margin: 0; padding: 0;
+            display: flex; flex-direction: column; align-items: center;
+        }
+        .container {
+            max-width: 500px; width: 100%; background: #ffffff;
+            min-height: 100vh; display: flex; flex-direction: column;
+            box-sizing: border-box; box-shadow: 0 0 30px rgba(0, 0, 0, 0.05);
+        }
+        .hero-banner {
+            width: 100%; background: linear-gradient(135deg, #ff7597, #fca3b7);
+            padding: 65px 20px; text-align: center; box-sizing: border-box; color: white;
+        }
+        .hero-name { font-size: 2.8rem; margin: 0; font-weight: bold; }
+        .main-content { padding: 40px 30px; text-align: center; }
+        .details-grid {
+            text-align: right; border-top: 2px dashed var(--border-color);
+            border-bottom: 2px dashed var(--border-color); padding: 25px 15px; margin-bottom: 40px;
+        }
+        .detail-item { margin-bottom: 15px; font-size: 1.05rem; display: flex; align-items: center; }
+        .detail-item strong { color: var(--primary-pink); margin-left: 6px; }
+        .form-group { margin-bottom: 25px; }
+        label { display: block; margin-bottom: 10px; font-weight: 600; }
+        input[type="text"] {
+            width: 100%; padding: 14px; border: 2px solid var(--border-color);
+            border-radius: 25px; box-sizing: border-box; text-align: center; font-size: 1rem;
+        }
+        .radio-container { display: flex; gap: 15px; margin: 20px 0; }
+        .radio-btn { flex: 1; }
+        .radio-btn input[type="radio"] { display: none; }
+        .radio-label {
+            display: block; background: #ffffff; border: 2px solid var(--border-color);
+            padding: 14px; border-radius: 25px; cursor: pointer; text-align: center; font-weight: bold;
+        }
+        input[type="radio"]#comingYes:checked + .radio-label { background-color: #4caf50; border-color: #4caf50; color: white; }
+        input[type="radio"]#comingNo:checked + .radio-label { background-color: #f44336; border-color: #f44336; color: white; }
+        .submit-button {
+            width: 100%; background: linear-gradient(135deg, var(--primary-pink), var(--secondary-pink));
+            color: white; border: none; padding: 16px; font-size: 1.1rem; font-weight: bold; border-radius: 25px; cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="hero-banner">
+            <h1 class="hero-name">TOHAR</h1>
+        </div>
+
+        <div class="main-content">
+            <p style="font-size: 1.15rem; line-height: 1.6;">חברים ובני משפחה יקרים, אני כל כך נרגשת להזמין אתכם לחגוג איתי את הבת מצווה שלי! אני אשמח מאוד שתבואו לשמוח איתי בערב המיוחד הזה. מחכה לנו חגיגה מטורפת עם מוזיקה טובה, המון ריקודים ואוכל מעולה. אל תפספסו! ❤️</p>
+            
+            <div class="details-grid">
+                <div class="detail-item"><strong>📅 מתי:</strong> יום שני, 22 ביוני | בשעה 19:30</div>
+                <div class="detail-item"><strong>📍 איפה:</strong> אולם אירועים LIMAI, חדרה</div>
+                <div class="detail-item"><strong>👗 קוד לבוש:</strong> נא לא לבוא בלבן</div>
+            </div>
+            
+            <div class="rsvp-section">
+                <form id="rsvpForm">
+                    <div class="form-group">
+                        <label for="fullName">שם מלא:</label>
+                        <input type="text" id="fullName" required placeholder="כתבו את שמכם כאן">
+                    </div>
+
+                    <div class="form-group">
+                        <div class="radio-container">
+                            <div class="radio-btn">
+                                <input type="radio" id="comingYes" name="attendance" value="מגיע/ה" required>
+                                <label for="comingYes" class="radio-label">בטח שמגיע/ה! 🎉</label>
+                            </div>
+                            <div class="radio-btn">
+                                <input type="radio" id="comingNo" name="attendance" value="לא מגיע/ה">
+                                <label for="comingNo" class="radio-label">לא אוכל להגיע 😢</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-button" id="submitBtn">שלחו אישור בווטסאפ</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ⚠️ שימי כאן את המספר (לדוגמה: 972501234567) ללא סימנים כמו + או מקפים
+        const PHONE_NUMBER = '972534757734'; 
+
+        document.getElementById('rsvpForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const fullName = document.getElementById('fullName').value.trim();
+            const isComing = document.getElementById('comingYes').checked;
+            const attendanceText = isComing ? 'מגיע/ה לחגוג איתך! 🎉' : 'לא אוכל להגיע... 😢';
+
+            const textMessage = encodeURIComponent(`היי טוהר, כאן ${fullName}. רציתי לעדכן שאני ${attendanceText}`);
+            
+            // הכתובת החדשה והיציבה של ה-API של ווטסאפ 👇
+            const whatsappUrl = `https://api.whatsapp.com/send?phone=${PHONE_NUMBER}&text=${textMessage}`;
+
+            if (isComing && typeof confetti === 'function') {
+                confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 } });
+            }
+
+            setTimeout(() => {
+                window.location.href = whatsappUrl;
+            }, 600);
+        });
+    </script>
+</body>
+</html>
